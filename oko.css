@@ -1,0 +1,290 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Noto Serif TC', serif;
+    overflow-x: hidden;
+}
+
+/* 上半部 */
+.header-section {
+    height: calc(100vh - 689px); /* 扣除紫色區塊後的剩餘高度 */
+    min-height: 400px;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 8%;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 滿版且不裁臉：使用 cover 並將焦點設在臉部位置 (假設在右側) */
+    background: url('background.jpg') no-repeat center right; 
+    background-size: cover; 
+    opacity: 0.44;
+    z-index: -1;
+}
+
+.category {
+    font-size: 20pt;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.name-zh {
+    font-size: 105pt; /* 依照要求 */
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.name-en {
+    font-size: 40pt; /* 依照要求 */
+    letter-spacing: 6px;
+}
+
+/* 下半部紫色區塊 */
+.info-section {
+    height: 689px; /* 依照要求 */
+    background-color: #72648a;
+    position: relative;
+    padding: 0 8%;
+    color: white;
+}
+
+/* 大頭貼 (圓形放大) */
+.profile-circle {
+    position: absolute;
+    top: -275px; /* 550的一半，使其跨在兩區中間 */
+    left: 8%;
+    width: 550px; /* 放大後的大小 */
+    height: 550px;
+    border-radius: 50%;
+    border: 12px solid #72648a;
+    overflow: hidden;
+    z-index: 10;
+    background: #fff;
+}
+
+.profile-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 標籤位置 */
+.side-tags {
+    position: absolute;
+    top: 40px;
+    left: calc(8% + 580px); /* 位於大頭貼右側 */
+    font-size: 36pt;
+    font-weight: 700;
+}
+
+/* ABOUT ME 背景字 */
+.watermark-text {
+    position: absolute;
+    bottom: -30px;
+    right: 2%;
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 240pt; /* 依照要求 */
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.24); /* 24% 透明度 */
+    z-index: 1;
+}
+
+/* 內容佈局 */
+.content-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* 改為靠上對齊 */
+    padding-top: 280px; /* 留出大頭貼位置 */
+    position: relative;
+    z-index: 2;
+}
+
+.about-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 90pt; /* 依照要求 */
+    margin-bottom: 10px;
+}
+
+.about-p {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-size: 28pt; /* 依照要求 */
+    line-height: 1.4;
+}
+
+/* 個人資料區 (上移，避免擋到 ABOUT ME) */
+.personal-data {
+    margin-top: -30px; /* 向上微調 */
+}
+
+.data-label {
+    background-color: #f0f0f0;
+    color: #555;
+    padding: 8px 30px;
+    display: inline-block;
+    font-size: 32pt; /* 依照要求 */
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.data-list {
+    list-style: none;
+    border-left: 3px solid white;
+    padding-left: 20px;
+}
+
+.data-list li {
+    font-size: 28pt; /* 依照要求 */
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* 適應螢幕寬度：縮放比例 */
+@media (max-width: 1600px) {
+    .container { zoom: 0.8; }
+}
+/* 共用字體設定 */
+.resume-details {
+    background-color: #fff;
+    padding-bottom: 50px;
+}
+
+.section-container {
+    width: 90%;
+    margin: 60px auto;
+}
+
+/* 標題樣式 (Bai Jamjuree 粗體) */
+.section-title {
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 700;
+    font-size: 64pt;
+    color: #333;
+    border-bottom: 2px solid #72648a;
+    padding-bottom: 10px;
+    margin-bottom: 40px;
+}
+
+.sub-title {
+    font-size: 36pt;
+    margin-left: 20px;
+    color: #666;
+}
+
+/* 教育背景佈局 */
+.timeline-group {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.year-capsule {
+    background-color: #9a8eb1;
+    color: white;
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 700;
+    font-size: 36pt;
+    padding: 10px 40px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.timeline-item p {
+    font-size: 24pt;
+    font-weight: 600;
+}
+
+/* 專業技能 (紫色圓 284*284) */
+.skills-group {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.skill-circle {
+    width: 284px;
+    height: 284px;
+    background-color: #9a8eb1;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 700;
+    font-size: 48pt; /* 根據圓圈大小適度縮小 */
+}
+
+/* 作品集標題框 (1919*135) */
+.portfolio-header {
+    width: 100%;
+    height: 135px;
+    background-color: #9a8eb1;
+    color: white;
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 700;
+    font-size: 64pt;
+    display: flex;
+    align-items: center;
+    padding-left: 5%;
+}
+
+.portfolio-header .sub-title {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 36pt;
+}
+
+/* 作品集網格 (四張照片) */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 600px;
+}
+
+.portfolio-item {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 替換成你的實際照片路徑 */
+.item1 { background-image: url('opera.jpg'); }
+.item2 { background-image: url('book_design.jpg'); }
+.item3 { background-image: url('illustration.jpg'); }
+.item4 { background-image: url('web_design.jpg'); }
+
+/* 白色矩形 (透明度 25%) 與文字 (64pt) */
+.overlay-rect {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Bai Jamjuree', sans-serif;
+    font-weight: 700;
+    font-size: 64pt;
+    color: #333;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.overlay-rect:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* 滑鼠移上去時變清晰 */
+}
